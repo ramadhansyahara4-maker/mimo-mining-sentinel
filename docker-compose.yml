@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  sentinel:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - MIMO_API_KEY=${MIMO_API_KEY}
+      - MIMO_BASE_URL=${MIMO_BASE_URL:-https://platform.xiaomimimo.com/v1}
+      - MIMO_MODEL=${MIMO_MODEL:-mimo-v2.5-pro}
+      - WALLET=${WALLET}
+      - PRL_PRICE_USD=${PRL_PRICE_USD:-0.5}
+    restart: unless-stopped
